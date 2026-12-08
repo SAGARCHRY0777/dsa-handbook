@@ -201,7 +201,7 @@ unreachable fresh oranges → <code>-1</code>.</p>
         state[node] = BLACK
         return False
 
-    return not any(has_cycle(i) for i in range(num_courses))</code></pre><h3 id="approach-3-kahns-algorithm-ove-time"><a class="anchor" href="#approach-3-kahns-algorithm-ove-time">#</a>Approach 3 — Kahn's algorithm · O(V+E) time ✅</h3><p>Same complexity, iterative, and it produces the ordering for free.</p>
+    return not any(has_cycle(i) for i in range(num_courses))</code></pre><h3 id="approach-3-kahns-algorithm-ove-time"><a class="anchor" href="#approach-3-kahns-algorithm-ove-time">#</a>Approach 3 — Kahn&#39;s algorithm · O(V+E) time ✅</h3><p>Same complexity, iterative, and it produces the ordering for free.</p>
 <pre class="code"><code class="language-python">from collections import deque, defaultdict
 
 def can_finish(num_courses, prerequisites):
