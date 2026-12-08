@@ -109,10 +109,10 @@ def solve_bottom_up(n):
 ```python
 # SPACE OPTIMISATION -- only when the recurrence looks back a fixed distance.
 def fib(n):
-    prev, curr = 0, 1
-    for _ in range(n - 1):
+    prev, curr = 0, 1                         # fib(0), fib(1)
+    for _ in range(n):
         prev, curr = curr, prev + curr    # dp[i] needs only dp[i-1], dp[i-2]
-    return curr
+    return prev                               # fib(0) = 0, fib(1) = 1
 ```
 
 **Write the memoised version first, every time.** It mirrors the recurrence, so

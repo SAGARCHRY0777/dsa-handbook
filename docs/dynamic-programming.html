@@ -112,10 +112,10 @@ def solve_bottom_up(n):
         dp[i] = best(dp[i - k] for each choice k)
     return dp[n]</code></pre><pre class="code"><code class="language-python"># SPACE OPTIMISATION -- only when the recurrence looks back a fixed distance.
 def fib(n):
-    prev, curr = 0, 1
-    for _ in range(n - 1):
+    prev, curr = 0, 1                         # fib(0), fib(1)
+    for _ in range(n):
         prev, curr = curr, prev + curr    # dp[i] needs only dp[i-1], dp[i-2]
-    return curr</code></pre><p><strong>Write the memoised version first, every time.</strong> It mirrors the recurrence, so
+    return prev                               # fib(0) = 0, fib(1) = 1</code></pre><p><strong>Write the memoised version first, every time.</strong> It mirrors the recurrence, so
 if the recurrence is right the code is right. Convert to tabulation afterwards
 only if you need the space saving or the interviewer asks. Attempting tabulation
 directly means debugging the recurrence and the fill order simultaneously.</p>

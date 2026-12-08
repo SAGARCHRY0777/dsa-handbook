@@ -204,8 +204,8 @@ def shortest_path(grid):
 ```
 
 > **Mark visited when you push, not when you pop.** Popping lets the same cell
-> enter the queue many times before it is first processed, which turns O(V+E)
-> into something much worse.
+> enter the queue many times before it is first processed. The answer is still
+> right, but the queue grows to one entry per edge and the work repeats.
 
 ### Backtracking
 

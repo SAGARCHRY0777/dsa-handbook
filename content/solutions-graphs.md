@@ -197,19 +197,27 @@ def can_finish(num_courses, prerequisites):
     WHITE, GREY, BLACK = 0, 1, 2           # unvisited, in progress, done
     state = [WHITE] * num_courses
 
-    def has_cycle(node):
-        if state[node] == GREY:
-            return True                    # back edge -> cycle
-        if state[node] == BLACK:
-            return False                   # already fully explored
-        state[node] = GREY
-        for nxt in graph[node]:
-            if has_cycle(nxt):
-                return True
-        state[node] = BLACK
-        return False
+    # Explicit stack, not recursion: LC 207 allows 2,000 courses, and a chain
+    # that long overflows Python's ~1,000-frame recursion limit.
+    for root in range(num_courses):
+        if state[root] != WHITE:
+            continue
+        state[root] = GREY
+        stack = [(root, iter(graph[root]))]
+        while stack:
+            node, edges = stack[-1]
+            for nxt in edges:
+                if state[nxt] == GREY:
+                    return False           # back edge -> cycle
+                if state[nxt] == WHITE:
+                    state[nxt] = GREY
+                    stack.append((nxt, iter(graph[nxt])))
+                    break
+            else:
+                state[node] = BLACK        # every edge explored
+                stack.pop()
 
-    return not any(has_cycle(i) for i in range(num_courses))
+    return True
 ```
 
 ### Approach 3 — Kahn's algorithm · O(V+E) time ✅

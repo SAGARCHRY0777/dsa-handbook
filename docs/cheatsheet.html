@@ -161,8 +161,8 @@ def shortest_path(grid):
                 q.append((nr, nc, d + 1))
     return -1</code></pre><blockquote>
 <p><strong>Mark visited when you push, not when you pop.</strong> Popping lets the same cell
-enter the queue many times before it is first processed, which turns O(V+E)
-into something much worse.</p>
+enter the queue many times before it is first processed. The answer is still
+right, but the queue grows to one entry per edge and the work repeats.</p>
 </blockquote>
 <h3 id="backtracking"><a class="anchor" href="#backtracking">#</a>Backtracking</h3><pre class="code"><code class="language-python">def backtrack(path, choices):
     if is_complete(path):

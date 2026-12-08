@@ -61,14 +61,17 @@ def bfs(start, neighbours):
         for nxt in neighbours(node):
             if nxt not in seen:
                 seen.add(nxt)              # mark on ENQUEUE, not on dequeue,
-                queue.append((nxt, dist + 1))   # or nodes enter the queue twice
+                queue.append((nxt, dist + 1))   # or a node can sit in the queue many times
     return seen
 ```
 
 **Marking as seen on enqueue rather than dequeue is the single most common BFS
 bug.** Mark late and a node can be added by several neighbours before it is
-processed, which turns O(V+E) into something much worse and can produce wrong
-distances.
+processed, so it sits in the queue several times. With the distance carried in
+the queue entry the answer is still correct and the time is still O(V+E), since
+each edge adds at most one entry; the cost is a queue up to O(E) long and
+repeated work, and a grid or dense graph feels it. If the distance lives in a
+separate array that is overwritten on each visit, it can also come out wrong.
 
 ```python
 # DFS -- reachability, components, cycles
@@ -201,7 +204,7 @@ twist is that there are **many starting points**, all at time zero.
 
    2 1 1          R F F           R R F           R R R
    1 1 0    ->    F F .    ->     R F .    ->     R R .
-   0 1 1          . F F           . F F           . R F   ... continues
+   0 1 1          . F F           . F F           . F F   ... continues
 
    Put ALL rotten cells in the queue before starting. They are all
    distance 0, so BFS explores the true simultaneous frontier.
@@ -332,7 +335,7 @@ can drain there. Then intersect.
                     . . . . A
                     . . . A A
                     . . A A A
-                    . A A A A
+                    A A A A A
                     A A A A A
 
    intersection -> cells that drain to BOTH
@@ -402,7 +405,7 @@ named problems.** That collapse is the reason to study by pattern.
 
 | Bug | Symptom | Fix |
 |---|---|---|
-| Marking seen on dequeue | Duplicates in the queue, wrong distances | Mark on enqueue |
+| Marking seen on dequeue | Duplicate queue entries, a queue up to O(E) long | Mark on enqueue |
 | One BFS per source | Times out; wrong minimum | Seed all sources, then one BFS |
 | Missing bounds check on a grid | `IndexError`, or wraparound | Check `0 <= nr < rows` before indexing |
 | Using DFS for shortest path | Wrong answer on unweighted graphs | BFS gives shortest by construction |

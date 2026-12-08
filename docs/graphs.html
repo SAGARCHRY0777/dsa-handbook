@@ -81,11 +81,14 @@ def bfs(start, neighbours):
         for nxt in neighbours(node):
             if nxt not in seen:
                 seen.add(nxt)              # mark on ENQUEUE, not on dequeue,
-                queue.append((nxt, dist + 1))   # or nodes enter the queue twice
+                queue.append((nxt, dist + 1))   # or a node can sit in the queue many times
     return seen</code></pre><p><strong>Marking as seen on enqueue rather than dequeue is the single most common BFS
 bug.</strong> Mark late and a node can be added by several neighbours before it is
-processed, which turns O(V+E) into something much worse and can produce wrong
-distances.</p>
+processed, so it sits in the queue several times. With the distance carried in
+the queue entry the answer is still correct and the time is still O(V+E), since
+each edge adds at most one entry; the cost is a queue up to O(E) long and
+repeated work, and a grid or dense graph feels it. If the distance lives in a
+separate array that is overwritten on each visit, it can also come out wrong.</p>
 <pre class="code"><code class="language-python"># DFS -- reachability, components, cycles
 def dfs(node, graph, seen):
     seen.add(node)
@@ -160,7 +163,7 @@ twist is that there are <strong>many starting points</strong>, all at time zero.
 
    2 1 1          R F F           R R F           R R R
    1 1 0    -&gt;    F F .    -&gt;     R F .    -&gt;     R R .
-   0 1 1          . F F           . F F           . R F   ... continues
+   0 1 1          . F F           . F F           . F F   ... continues
 
    Put ALL rotten cells in the queue before starting. They are all
    distance 0, so BFS explores the true simultaneous frontier.
@@ -261,7 +264,7 @@ can drain there. Then intersect.</p>
                     . . . . A
                     . . . A A
                     . . A A A
-                    . A A A A
+                    A A A A A
                     A A A A A
 
    intersection -&gt; cells that drain to BOTH</code></pre><pre class="code"><code class="language-python">def pacific_atlantic(heights: list[list[int]]) -&gt; list[list[int]]:
@@ -299,7 +302,7 @@ ask whether starting from the destinations collapses it.</p>
 <h2 id="7-same-problem-in-disguise"><a class="anchor" href="#7-same-problem-in-disguise">#</a>7 · Same problem in disguise</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>Really is</th></tr></thead><tbody><tr><td>Number of Islands (LC 200)</td><td>Connected components on a grid</td></tr><tr><td>Max Area of Island (LC 695)</td><td>LC 200, returning component size</td></tr><tr><td>Number of Provinces (LC 547)</td><td>LC 200 on an adjacency matrix</td></tr><tr><td>Number of Closed Islands (LC 1254)</td><td>LC 200 after eliminating border-touching components</td></tr><tr><td>Rotting Oranges (LC 994)</td><td>Multi-source BFS</td></tr><tr><td>Walls and Gates (LC 286)</td><td>Multi-source BFS from the gates</td></tr><tr><td>01 Matrix (LC 542)</td><td>Multi-source BFS from every zero</td></tr><tr><td>Surrounded Regions (LC 130)</td><td>Reverse the problem — mark from the border</td></tr><tr><td>Pacific Atlantic (LC 417)</td><td>Reverse the problem — climb from the oceans</td></tr><tr><td>Course Schedule (LC 207)</td><td>Cycle detection via topological sort</td></tr><tr><td>Alien Dictionary (LC 269)</td><td>LC 207, after building the graph from the input</td></tr></tbody></table></div><p><strong>Three ideas — components, multi-source BFS, reverse the problem — cover eleven
 named problems.</strong> That collapse is the reason to study by pattern.</p>
 <hr>
-<h2 id="8-failure-modes"><a class="anchor" href="#8-failure-modes">#</a>8 · Failure modes</h2><div class="table-scroll"><table><thead><tr><th>Bug</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Marking seen on dequeue</td><td>Duplicates in the queue, wrong distances</td><td>Mark on enqueue</td></tr><tr><td>One BFS per source</td><td>Times out; wrong minimum</td><td>Seed all sources, then one BFS</td></tr><tr><td>Missing bounds check on a grid</td><td><code>IndexError</code>, or wraparound</td><td>Check <code>0 &lt;= nr &lt; rows</code> before indexing</td></tr><tr><td>Using DFS for shortest path</td><td>Wrong answer on unweighted graphs</td><td>BFS gives shortest by construction</td></tr><tr><td>Dijkstra with negative weights</td><td>Silently wrong</td><td>Bellman–Ford instead</td></tr><tr><td>Union-find without path compression</td><td>O(n) per find, times out</td><td>Compress, and union by size</td></tr><tr><td>Forgetting the parent in undirected DFS cycle detection</td><td>Every edge looks like a cycle</td><td>Skip the edge you arrived on</td></tr><tr><td>Deep recursion on a large grid</td><td><code>RecursionError</code></td><td>Iterative DFS with a stack, or BFS</td></tr></tbody></table></div><hr>
+<h2 id="8-failure-modes"><a class="anchor" href="#8-failure-modes">#</a>8 · Failure modes</h2><div class="table-scroll"><table><thead><tr><th>Bug</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Marking seen on dequeue</td><td>Duplicate queue entries, a queue up to O(E) long</td><td>Mark on enqueue</td></tr><tr><td>One BFS per source</td><td>Times out; wrong minimum</td><td>Seed all sources, then one BFS</td></tr><tr><td>Missing bounds check on a grid</td><td><code>IndexError</code>, or wraparound</td><td>Check <code>0 &lt;= nr &lt; rows</code> before indexing</td></tr><tr><td>Using DFS for shortest path</td><td>Wrong answer on unweighted graphs</td><td>BFS gives shortest by construction</td></tr><tr><td>Dijkstra with negative weights</td><td>Silently wrong</td><td>Bellman–Ford instead</td></tr><tr><td>Union-find without path compression</td><td>O(n) per find, times out</td><td>Compress, and union by size</td></tr><tr><td>Forgetting the parent in undirected DFS cycle detection</td><td>Every edge looks like a cycle</td><td>Skip the edge you arrived on</td></tr><tr><td>Deep recursion on a large grid</td><td><code>RecursionError</code></td><td>Iterative DFS with a stack, or BFS</td></tr></tbody></table></div><hr>
 <h2 id="9-interview-questions-on-this-pattern"><a class="anchor" href="#9-interview-questions-on-this-pattern">#</a>9 · Interview questions on this pattern</h2><div class="table-scroll"><table><thead><tr><th>Question</th><th>What to say</th></tr></thead><tbody><tr><td>⭐ &quot;BFS or DFS?&quot;</td><td>BFS for shortest path in an unweighted graph and anything level-based, because the first arrival is the shortest. DFS for reachability, components and cycle detection, and it is simpler to write recursively.</td></tr><tr><td>⭐ &quot;How do you detect a cycle in a directed graph?&quot;</td><td>Kahn&#39;s algorithm — if the topological order does not contain every node, the remainder is in a cycle. Or DFS with three colours, where an edge to a grey node is a back edge.</td></tr><tr><td>&quot;Why multi-source BFS rather than one per source?&quot;</td><td>Seeding all sources at distance zero computes the minimum over all sources in a single O(V+E) pass. Per-source BFS gives distances from each source independently and is far slower.</td></tr><tr><td>&quot;Union-find complexity?&quot;</td><td>Near-constant amortised — inverse Ackermann — with both path compression and union by size. Without both it degrades badly, so mention both.</td></tr><tr><td>&quot;Dijkstra with negative edges?&quot;</td><td>It breaks: Dijkstra finalises a node on first pop, and a later negative edge could have improved it. Use Bellman–Ford, which also detects negative cycles.</td></tr><tr><td>⭐ &quot;Shortest path in a weighted grid?&quot;</td><td>Dijkstra with a heap, treating cells as nodes. If weights are 0 or 1, a deque-based 0-1 BFS is O(V+E) and simpler.</td></tr></tbody></table></div><hr>
 <h2 id="stop-condition"><a class="anchor" href="#stop-condition">#</a>Stop condition</h2><p>You are done with this pattern when you can:</p>
 <ol>
