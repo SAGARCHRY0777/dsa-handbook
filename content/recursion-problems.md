@@ -427,7 +427,7 @@ def unique_subsets(nums):
     return results
 ```
 
-Same rule as in [backtracking](backtracking.md#6-worked-example--lc-90-subsets-ii).
+Same rule as in [backtracking](backtracking.md#6-worked-example-lc-90-subsets-ii-duplicates).
 
 ### Permutation with spaces
 

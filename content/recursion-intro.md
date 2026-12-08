@@ -141,7 +141,7 @@ sort problems into. **They are ordered: try the tree first, fall back to IBH.**
 ```
 
 > **The decision rule, from
-> [video 3](av-03-hypothesis-induction-base-condition.md#5--the-decision-rule--which-framework-when):
+> [video 3](av-03-hypothesis-induction-base-condition.md#5-the-decision-rule-which-framework-when):
 > draw the tree if you can see it; use IBH when you cannot.** IBH is not a
 > parallel technique for a different class of problem — it is what you reach for
 > when the decision flow is not visible. That makes it always available when you

@@ -24,7 +24,7 @@ summary: Notes from video 3 of Aditya Verma's recursion playlist — the IBH fra
 > be checked. Timestamps are given so you can jump straight to any claim.
 
 > 🎯 **This is the video that settles the open question** raised in
-> [video 2's notes](av-02-recursion-is-everywhere.md#4--the-technique--544-to-608):
+> [video 2's notes](av-02-recursion-is-everywhere.md#4-the-technique-544-to-608):
 > are the tree method and IBH one framework or two? **They are two**, and this
 > video gives the rule for choosing. See §5.
 
