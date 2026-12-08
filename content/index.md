@@ -14,10 +14,9 @@ what a hash map is — a **curated ladder of problems per pattern**, with worked
 solutions, the recognition cues that tell you which pattern applies, and a
 schedule that survives contact with a full-time job.
 
-> **This does not repeat the theory.** The companion notes
-> (`01_FOUNDATIONS/02_dsa_patterns.md`) already cover all nineteen patterns with
-> diagrams, variant tables and recognition cues. That file is the *why*. This is
-> the *which problems, in what order, and how to practise them*.
+> **This does not repeat the theory.** It assumes you can already read a
+> pattern's explanation, diagram and variants anywhere. Those are the *why*.
+> This is the *which problems, in what order, and how to practise them*.
 
 ---
 
