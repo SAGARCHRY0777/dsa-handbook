@@ -4,7 +4,9 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
 
-const ROOT = new URL("../docs", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../docs", import.meta.url));
 // The 4280 block, deliberately: the inferno frontend claims 4173-4182, so the
 // handbooks sit clear of it. dsa 4280, llm 4281, system-design 4282 -- all
 // three can be previewed at once.
