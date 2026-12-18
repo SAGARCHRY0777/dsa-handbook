@@ -7,6 +7,13 @@ schedule that survives contact with a full-time job.
 
 **Read it here → [sagarchry0777.github.io/dsa-handbook](https://sagarchry0777.github.io/dsa-handbook/)**
 
+## At a glance
+
+- **Goal:** problem-first DSA preparation — pattern ladders, worked solutions and a schedule that survives a full-time job — for engineers preparing for coding interviews.
+- **Result:** 40 pages, 40 sims, 8 diagrams, 211 Python snippets and 62 Java snippets. CI steps through every sim in a headless browser and parses every diagram.
+- **Conclusion:** worth reading over another problem list because each pattern page teaches the recognition cues and a ladder that lets you re-derive solutions cold, not just the answers. Limits: the Python snippets are not run and the Java snippets are not compiled in CI.
+- **Status:** in progress. The pattern and solution pages are written; the recursion video notes are added one video at a time, and the video 1 note is still a draft, which the build leaves off the site.
+
 ---
 
 ## The premise
@@ -49,10 +56,13 @@ with an honest assessment of whether it helps for interviews.
 npm install
 npm run build     # content/*.md -> docs/
 npm run serve     # preview on http://localhost:4280
+npm run check     # links, slugs, modules and README counts
+npm run check:diagrams  # parse every Mermaid block (needs a Chromium browser and network)
 ```
 
-`docs/` is committed so GitHub Pages serves it from `main` / `/docs`. CI fails
-the build if `docs/` was not rebuilt after a content change.
+CI publishes the site: on a push to `main` it runs the checks, fails if `docs/`
+was not rebuilt after a content change, and only then deploys `docs/` to GitHub
+Pages (Settings → Pages → Source: GitHub Actions).
 
 ## Adding your own notes
 
@@ -98,17 +108,19 @@ tell later which is which. Where the two disagree, **the notes win.**
 then commits and pushes. It refuses to publish a site with a broken link, and
 it treats "no pages found" as a failure rather than a vacuous pass.
 
-While drafting, `npm run serve` gives you live preview at
-<http://localhost:4280>; a page marked `status: draft` still renders, badged as
-a draft in the sidebar.
+While drafting, `npm run build -- --drafts` then `npm run serve` previews at
+<http://localhost:4280>, with drafts badged in the sidebar. The published build
+leaves `status: draft` pages out of `docs/`, the sitemap and search, so do not
+commit a `--drafts` build; CI rebuilds without drafts and fails on the difference.
 
 ## Companion repos
 
 | Repo | What it covers |
 |---|---|
 | [llm-handbook](https://github.com/SAGARCHRY0777/llm-handbook) | ML/LLM systems — RAG, evaluation, serving, agents |
-| [system-design-handbook](https://github.com/SAGARCHRY0777/system-design-handbook) | The 45-minute round — framework, building blocks, 13 worked designs |
-| [system-design-lab](https://github.com/SAGARCHRY0777/system-design-lab) | The depth reference behind the round — 123 pages, 21 sections, 325 diagrams, runnable implementations |
+| [system-design-handbook](https://github.com/SAGARCHRY0777/system-design-handbook) | The 45-minute round — framework, building blocks, worked designs |
+| [system-design-lab](https://github.com/SAGARCHRY0777/system-design-lab) | The depth reference behind the round, with runnable implementations |
+| [git-handbook](https://github.com/SAGARCHRY0777/git-handbook) | Everyday tooling — Git, GitHub and GitLab, and how to get out of trouble |
 
 ---
 
